@@ -1,0 +1,397 @@
+/* --- CSS Reset & Variables --- */
+:root {
+    /* Color Palette inspired by Finnish Forests and Nature */
+    --primary-color: #2d5a27; /* Forest Green */
+    --secondary-color: #4a8a42; /* Lighter Green */
+    --bg-light-color: #fdfcf0; /* Warm Beige/Off-white */
+    --accent-color: #e6b800; /* Gold/Yellow */
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --border-radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling when clicking links */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+/* Utility Classes */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: var(--bg-light-color);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--text-dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    background-color: #cca300;
+}
+
+.btn-secondary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    width: 100%;
+    text-align: center;
+    border-radius: var(--border-radius);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* --- Header & Navigation --- */
+.navbar {
+    background-color: var(--primary-color);
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+}
+
+.nav-link {
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 0 1.5rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+}
+
+.btn-highlight {
+    background-color: var(--accent-color);
+    padding: 10px 20px;
+    border-radius: 50px;
+    color: var(--text-dark) !important;
+}
+
+/* Mobile Menu Toggle hidden on desktop */
+.menu-toggle {
+    display: none;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    /* Using an unsplash image of Finnish Lapland */
+    background-image: url('https://picsum.photos/seed/finlandforest/1600/900');
+    background-size: cover;
+    background-position: center;
+    height: 85vh; /* 85% of viewport height */
+    position: relative;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(20, 40, 20, 0.5); /* Dark Green overlay to make text readable */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: var(--text-light);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+
+/* --- Why Finland (Features) --- */
+.features-grid {
+    display: grid;
+    /* Auto-fit columns: at least 300px wide, otherwise share space */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.feature-card {
+    padding: 30px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-card h3 {
+    margin: 15px 0;
+    color: var(--primary-color);
+}
+
+
+/* --- Tours Section --- */
+.tours-grid {
+    display: grid;
+    /* Responsive grid: 3 columns on large screens, down to 1 on mobile */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.tour-card {
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.tour-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.tour-card:hover .tour-image img {
+    transform: scale(1.05);
+}
+
+.tour-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Ensures cards are same height */
+}
+
+.tour-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.tour-content p {
+    margin-bottom: 20px;
+    flex-grow: 1; /* Pushes price and button to bottom */
+}
+
+.price {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h3 {
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    font-size: 0.9rem;
+}
+
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablet and smaller desktops (max-width: 1024px) */
+@media screen and (max-width: 1024px) {
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    
+    .container {
+        padding: 0 30px;
+    }
+}
+
+/* Mobile Devices (max-width: 768px) */
+@media screen and (max-width: 768px) {
+    
+    /* Mobile Navigation */
+    .menu-toggle {
+        display: block; /* Show hamburger */
+        cursor: pointer;
+    }
+
+    .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        transition: all 0.3s ease-in-out;
+        background-color: var(--text-light);
+    }
+
+    /* Hamburger Animation */
+    .menu-toggle.is-active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.is-active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.is-active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Hide the menu by default on mobile */
+    .nav-menu {
+        position: fixed;
+        left: -100%; /* Move off-screen to the left */
+        top: 70px; /* Height of navbar */
+        flex-direction: column;
+        background-color: var(--primary-color);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Class added by JS to show menu */
+    .nav-menu.active {
+        left: 0; /* Slide in */
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        padding: 20px 0;
+    }
+
+    .nav-menu ul li {
+        margin: 15px 0;
+    }
+    
+    .btn-highlight {
+        background-color: transparent;
+        border: 2px solid var(--accent-color);
+        color: var(--accent-color) !important;
+    }
+
+    /* Hero Adjustments */
+    .hero-section {
+        height: 70vh;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    /* Grid Adjustments to single column */
+    .features-grid, .tours-grid, .footer-content {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+    
+    .footer-col {
+        text-align: center;
+    }
+}
